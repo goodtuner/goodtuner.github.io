@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="他のチューナーでうまく読み取れなかった方へ。小さな音や消えかけの音まで逃さない高精度判定の無料オンラインギターチューナー。スマホやPCのマイクで音を拾い、針メーターとcents表示で正確にチューニングできます。" />
+    <meta name="keywords" content="ギターチューナー,チューナー,ギター チューニング,オンライン チューナー,無料,スマホ,アコースティックギター,エレキギター,ドロップD,オープンG" />
+    <meta name="robots" content="index, follow" />
+    <meta name="application-name" content="ギターチューナー" />
+    <meta name="theme-color" content="#191817" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="ギターチューナー" />
+    <meta property="og:title" content="ギターチューナー｜無料オンライン・スマホ対応" />
+    <meta property="og:description" content="小さな音や消えかけの音まで逃さない高精度判定。マイクで音を拾って針とcentsでずれが分かる無料ギターチューナー。" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ギターチューナー｜無料オンライン・スマホ対応" />
+    <meta name="twitter:description" content="マイクで音を拾って針とcentsでずれが分かる、インストール不要の無料ギターチューナー。基準音再生付き。" />
+    <link rel="icon" href="data:," />
+    <title>ギターチューナー｜無料オンライン・スマホ対応【マイクで簡単チューニング】</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "ギターチューナー",
+      "alternateName": "オンラインギターチューナー",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a microphone and a modern browser (Chrome / Safari)",
+      "inLanguage": "ja",
+      "description": "無料で使えるオンラインギターチューナー。スマホやPCのマイクで音を拾い、針メーターとcents表示で正確にチューニングできます。インストール不要。スタンダード、ドロップD、半音下げ、オープンG対応。基準音の再生機能付き。",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "JPY"
+      },
+      "featureList": [
+        "マイクによるリアルタイム音程判定",
+        "針メーターとcents表示",
+        "各弦の基準音再生",
+        "スタンダード／ドロップD／半音下げ／オープンG対応",
+        "マイク感度の調整"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "このギターチューナーは無料ですか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "はい、無料で使えます。アプリのインストールや会員登録も不要で、ブラウザで開いてすぐにチューニングできます。" }
+        },
+        {
+          "@type": "Question",
+          "name": "スマホでも使えますか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "はい、スマホやタブレット、PCのブラウザで使えます。マイクの使用を許可して弦を弾くと、音程を自動で判定します。iPhoneではSafari、AndroidではChromeがおすすめです。" }
+        },
+        {
+          "@type": "Question",
+          "name": "対応しているチューニングを教えてください",
+          "acceptedAnswer": { "@type": "Answer", "text": "スタンダード（E A D G B E）、ドロップD、半音下げ、オープンGの4種類に対応しています。画面下の「チューニング」から切り替えられます。" }
+        },
+        {
+          "@type": "Question",
+          "name": "マイクが音を拾わない・針が動きません",
+          "acceptedAnswer": { "@type": "Answer", "text": "ブラウザのマイク許可を確認し、端末の消音モードをオフにしてください。音が小さいときはスマホをギターのサウンドホール近くに置き、「マイク感度」スライダーを上げると判定しやすくなります。ほかの弦をミュートして1本ずつ弾くのも有効です。" }
+        },
+        {
+          "@type": "Question",
+          "name": "基準音だけを聞いて耳で合わせることもできますか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "できます。弦を選んで「基準音を鳴らす」を押すと、その弦の正しい音がスピーカーから再生されます。マイクが使えない環境でも耳でチューニングできます。" }
+        }
+      ]
+    }
+    </script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #e9e7e2;
+        --surface: #ffffff;
+        --ink: #1d1b18;
+        --ink-2: #5c574f;
+        --line: #d8d3c9;
+        --face: #191817;
+        --face-2: #242220;
+        --face-ink: #f5f1e8;
+        --face-dim: #a49c8e;
+        --accent: #d97b26;
+        --accent-ink: #ffffff;
+        --good: #35b558;
+        --close: #e3a008;
+        --far: #d64541;
+        --needle: #f5f1e8;
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #100f0e;
+          --surface: #1b1a18;
+          --ink: #f2eee6;
+          --ink-2: #a8a094;
+          --line: #33302b;
+          --face: #1e1c1a;
+          --face-2: #2a2724;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+
+      /* ---------- Tuner face ---------- */
+      .tuner {
+        background: var(--face);
+        color: var(--face-ink);
+        border-radius: 24px;
+        padding: 20px 20px 22px;
+        box-shadow: 0 14px 34px rgba(0,0,0,.28);
+      }
+      .target-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 24px;
+      }
+      .target-label { font-size: 12px; letter-spacing: .08em; color: var(--face-dim); }
+      .target-info { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .target-info .hz { color: var(--face-dim); font-weight: 400; font-size: 13px; }
+
+      .gauge-wrap { position: relative; margin-top: 6px; }
+      .gauge-wrap svg { display: block; width: 100%; height: auto; }
+      .tick-label { fill: var(--face-dim); font-size: 11px; font-variant-numeric: tabular-nums; }
+      .tick-label.center { fill: var(--face-ink); font-weight: 700; }
+
+      .note-display {
+        text-align: center;
+        margin-top: -34px;
+        line-height: 1;
+        min-height: 92px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .note-name {
+        font-size: 76px;
+        font-weight: 800;
+        letter-spacing: .01em;
+        font-variant-numeric: tabular-nums;
+      }
+      .note-name sub { font-size: 30px; font-weight: 600; color: var(--face-dim); margin-left: 2px; }
+      .note-name .acc { font-size: 40px; vertical-align: 18px; color: var(--accent); }
+      .note-name.dim { color: #57534c; }
+      .freq-line {
+        margin-top: 4px;
+        font-size: 15px;
+        color: var(--face-dim);
+        font-variant-numeric: tabular-nums;
+        min-height: 20px;
+      }
+      .freq-line b { color: var(--face-ink); font-weight: 600; }
+
+      .cents-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+        gap: 8px;
+      }
+      .cents-side { font-size: 13px; color: var(--face-dim); white-space: nowrap; }
+      .cents-val {
+        font-size: 30px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        min-width: 150px;
+        text-align: center;
+        color: var(--face-dim);
+        transition: color .15s ease;
+      }
+      .cents-val.good { color: var(--good); }
+      .cents-val.close { color: var(--close); }
+      .cents-val.far { color: var(--far); }
+
+      .status {
+        text-align: center;
+        margin-top: 8px;
+        font-size: 14px;
+        min-height: 21px;
+        color: var(--face-dim);
+      }
+      .status.good { color: var(--good); font-weight: 700; }
+
+      .meter-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .meter-label {
+        font-size: 11px;
+        letter-spacing: .06em;
+        color: var(--face-dim);
+        white-space: nowrap;
+      }
+      .meter {
+        flex: 1;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--face-2);
+        overflow: hidden;
+      }
+      .meter-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 3px;
+        transition: width .08s linear;
+      }
+      .sens-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .sens-row input[type="range"] {
+        flex: 1;
+        accent-color: var(--accent);
+        min-height: 32px;
+        margin: 0;
+      }
+      .sens-val {
+        font-size: 12px;
+        color: var(--face-dim);
+        font-variant-numeric: tabular-nums;
+        min-width: 38px;
+        text-align: right;
+      }
+
+      /* ---------- Controls ---------- */
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .btn {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 14px;
+        padding: 12px 10px;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 52px;
+      }
+      .btn svg { flex: none; }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+      .btn.primary.listening {
+        background: var(--far);
+        border-color: var(--far);
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn:disabled { opacity: .45; cursor: default; }
+
+      .error-box {
+        display: none;
+        margin-top: 12px;
+        background: var(--surface);
+        border: 1px solid var(--far);
+        color: var(--ink);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .error-box.show { display: block; }
+
+      /* ---------- Strings ---------- */
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 26px 2px 10px;
+        gap: 10px;
+      }
+      .section-head h2 { font-size: 15px; margin: 0; font-weight: 700; }
+      .segmented {
+        display: inline-flex;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px;
+      }
+      .segmented button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink-2);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .segmented button.on {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .strings {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+      .string-btn {
+        appearance: none;
+        font-family: inherit;
+        background: var(--surface);
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 2px 8px;
+        cursor: pointer;
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1px;
+        min-height: 76px;
+      }
+      .string-btn .s-num { font-size: 11px; color: var(--ink-2); font-weight: 700; }
+      .string-btn .s-note { font-size: 24px; font-weight: 800; line-height: 1.15; }
+      .string-btn .s-hz { font-size: 10px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+      .string-btn.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+      .string-btn.detected { border-color: var(--ink-2); }
+      .string-btn.in-tune { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+      @media (max-width: 420px) {
+        .strings { grid-template-columns: repeat(3, 1fr); }
+        .string-btn { min-height: 70px; }
+      }
+
+      .tuning-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .tuning-row label { font-size: 14px; font-weight: 700; white-space: nowrap; }
+      .tuning-row select {
+        flex: 1;
+        min-width: 0;
+        font-family: inherit;
+        font-size: 15px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        min-height: 48px;
+      }
+
+      .tips {
+        margin-top: 22px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        font-size: 14px;
+        line-height: 1.75;
+        color: var(--ink-2);
+      }
+      .tips b { color: var(--ink); }
+      .tips ul { margin: 6px 0 0; padding-left: 18px; }
+      .tips li { margin: 2px 0; }
+
+      /* ---------- Page intro & guide (search-readable content) ---------- */
+      .page-intro { margin: 2px 2px 18px; }
+      .page-intro h1 {
+        font-size: 26px;
+        line-height: 1.35;
+        margin: 0 0 8px;
+        letter-spacing: .01em;
+      }
+      .page-intro p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.8;
+        color: var(--ink-2);
+      }
+      .guide {
+        margin-top: 22px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 16px;
+        font-size: 14.5px;
+        line-height: 1.85;
+        color: var(--ink-2);
+      }
+      .guide h2 {
+        font-size: 17px;
+        margin: 0 0 8px;
+        color: var(--ink);
+        line-height: 1.4;
+      }
+      .guide h3 {
+        font-size: 15px;
+        margin: 18px 0 4px;
+        color: var(--ink);
+      }
+      .guide p { margin: 0 0 8px; }
+      .guide ul, .guide ol { margin: 6px 0 10px; padding-left: 20px; }
+      .guide li { margin: 3px 0; }
+      .guide b, .guide strong { color: var(--ink); }
+      .faq-item { border-top: 1px solid var(--line); padding: 12px 0 2px; margin-top: 12px; }
+      .faq-item:first-of-type { border-top: 0; padding-top: 2px; margin-top: 4px; }
+      .faq-item h3 { margin: 0 0 4px; }
+      .page-footer {
+        margin-top: 22px;
+        padding: 0 2px;
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: var(--ink-2);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <header class="page-intro">
+        <h1>ギターチューナー（無料・オンライン）</h1>
+        <p>他のサイトでうまく読み取れなかった方へ。小さな音や消えかけの音まで逃さない高精度な判定で、弦の音をしっかり拾います。</p>
+      </header>
+
+      <section class="tuner" aria-label="チューナー">
+        <div class="target-row">
+          <span class="target-label">合わせる弦</span>
+          <span class="target-info" id="targetInfo">6弦 E <span class="hz">82.4 Hz</span></span>
+        </div>
+
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 320 168" role="img" aria-label="音程のずれを示すメーター">
+            <!-- arc track -->
+            <path d="M 30 150 A 122 122 0 0 1 290 150" fill="none" stroke="#33302c" stroke-width="10" stroke-linecap="round"/>
+            <!-- in-tune zone -->
+            <path d="M 146.5 29.6 A 122 122 0 0 1 173.5 29.6" fill="none" stroke="#35b558" stroke-width="10"/>
+            <!-- ticks: angle -50..50 cents -> -60..60 deg -->
+            <g stroke="#57534c" stroke-width="2">
+              <line x1="30" y1="150" x2="44" y2="150"/>
+              <line x1="55.5" y1="84.5" x2="65.4" y2="94.4"/>
+              <line x1="160" y1="28" x2="160" y2="42"/>
+              <line x1="264.5" y1="84.5" x2="254.6" y2="94.4"/>
+              <line x1="290" y1="150" x2="276" y2="150"/>
+            </g>
+            <text class="tick-label" x="22" y="168" text-anchor="middle">-50</text>
+            <text class="tick-label" x="48" y="76" text-anchor="middle">-25</text>
+            <text class="tick-label center" x="160" y="20" text-anchor="middle">0</text>
+            <text class="tick-label" x="272" y="76" text-anchor="middle">+25</text>
+            <text class="tick-label" x="298" y="168" text-anchor="middle">+50</text>
+            <!-- needle -->
+            <g id="needle" transform="rotate(0 160 150)">
+              <line id="needleLine" x1="160" y1="150" x2="160" y2="42" stroke="#f5f1e8" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <circle cx="160" cy="150" r="11" fill="#f5f1e8"/>
+            <circle cx="160" cy="150" r="5" fill="#191817"/>
+          </svg>
+        </div>
+
+        <div class="note-display">
+          <div class="note-name dim" id="noteName">–</div>
+          <div class="freq-line" id="freqLine">マイクを開始して弦を弾いてください</div>
+        </div>
+
+        <div class="cents-row">
+          <span class="cents-side">♭ 低い</span>
+          <span class="cents-val" id="centsVal">— cents</span>
+          <span class="cents-side">高い ♯</span>
+        </div>
+
+        <div class="status" id="statusText">待機中</div>
+        <div class="meter-row">
+          <span class="meter-label">マイク音量</span>
+          <div class="meter" aria-hidden="true"><div class="meter-fill" id="meterFill"></div></div>
+        </div>
+        <div class="sens-row">
+          <span class="meter-label">マイク感度</span>
+          <input type="range" id="sensRange" min="1" max="6" step="0.5" value="3" aria-label="マイク感度" />
+          <span class="sens-val" id="sensVal">×3.0</span>
+        </div>
+      </section>
+
+      <div class="error-box" id="errorBox" role="alert"></div>
+
+      <div class="controls">
+        <button class="btn primary" id="micBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span id="micBtnLabel">マイクを開始</span>
+        </button>
+        <button class="btn" id="playBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <span id="playBtnLabel">基準音を鳴らす</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>弦を選ぶ</h2>
+        <div class="segmented" role="group" aria-label="判定モード">
+          <button type="button" id="modeAuto" class="on">自動判定</button>
+          <button type="button" id="modeManual">弦を指定</button>
+        </div>
+      </div>
+      <div class="strings" id="strings"></div>
+
+      <div class="tuning-row">
+        <label for="tuningSelect">チューニング</label>
+        <select id="tuningSelect">
+          <option value="standard" selected>スタンダード（E A D G B E）</option>
+          <option value="dropd">ドロップD（D A D G B E）</option>
+          <option value="halfdown">半音下げ（E♭ A♭ D♭ G♭ B♭ E♭）</option>
+          <option value="openg">オープンG（D G D G B D）</option>
+        </select>
+      </div>
+
+      <div class="tips">
+        <b>使い方</b>
+        <ul>
+          <li>「マイクを開始」を押して、弦を1本ずつ弾きます。ほかの弦はミュートすると正確に測れます。</li>
+          <li>針が中央（0）に近づくようにペグを回します。左に振れたら音が低いので締め、右に振れたら高いので緩めます。</li>
+          <li>±5 cents以内で「合いました」と表示されます。最後は少し緩めてから締め上げると安定します。</li>
+          <li>「基準音を鳴らす」で、選んだ弦の正しい音を確認できます。再生中はマイクが一時停止してスピーカーから大きく鳴り、終わるとマイクは自動で再開します。</li>
+          <li>画面下の「マイク音量」バーは、マイクが拾っている音の大きさです。弦を弾いてもバーが少ししか伸びないときは、スマホをギターのサウンドホール近くに置いてください。</li>
+          <li>普通に弾いても判定されにくいときは、「マイク感度」のスライダーを右へ上げてみてください。逆に、周りの音で針が勝手に動くときは下げると安定します。</li>
+          <li>音が聞こえない・反応しないときは、端末の消音モードをオフにして音量を上げ、マイクの許可を確認してください。</li>
+        </ul>
+      </div>
+
+      <article class="guide" aria-labelledby="about-heading">
+        <h2 id="about-heading">このチューナーについて</h2>
+        <p>弦を弾くとマイクが音程をリアルタイムで判定し、一番近い弦を自動で選んで、目標の音から何centsずれているかを表示します。<strong>±5 cents以内で「合いました」</strong>と表示されるので、初心者でも迷わず合わせられます。音名と周波数（Hz）も同時に出るため、耳で確認しながら微調整もできます。</p>
+        <h3>主な機能</h3>
+        <ul>
+          <li><strong>自動判定モード</strong> — 弾いた音から弦を自動で判別。弦を指定する手動モードへの切り替えも可能</li>
+          <li><strong>基準音の再生</strong> — 各弦の正しい音をスピーカーから再生。マイクが使えないときは耳で合わせられます</li>
+          <li><strong>4つのチューニング</strong> — スタンダード（E A D G B E）／ドロップD／半音下げ／オープンG</li>
+          <li><strong>マイク感度の調整</strong> — 小さい音でも拾えるよう、入力の感度を×1〜×6で調整可能</li>
+          <li><strong>インストール不要・無料</strong> — ブラウザだけで動作し、音声がサーバーへ送信されることはありません</li>
+        </ul>
+        <h3>各弦の基準音（スタンダードチューニング）</h3>
+        <ul>
+          <li>6弦 E2 — 82.4 Hz</li>
+          <li>5弦 A2 — 110.0 Hz</li>
+          <li>4弦 D3 — 146.8 Hz</li>
+          <li>3弦 G3 — 196.0 Hz</li>
+          <li>2弦 B3 — 246.9 Hz</li>
+          <li>1弦 E4 — 329.6 Hz</li>
+        </ul>
+        <p>チューニングのコツは、目標より少し低い音から締め上げて合わせることです。行き過ぎたら一度緩めてから締め直すと、演奏中に音程が狂いにくくなります。新品の弦は伸びやすいので、軽く引っ張って伸ばしてから合わせ直すと安定します。</p>
+      </article>
+
+      <section class="guide" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">よくある質問</h2>
+        <div class="faq-item">
+          <h3>このギターチューナーは無料ですか？</h3>
+          <p>はい、無料で使えます。アプリのインストールや会員登録も不要で、ブラウザで開いてすぐにチューニングできます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>スマホでも使えますか？</h3>
+          <p>はい、スマホやタブレット、PCのブラウザで使えます。マイクの使用を許可して弦を弾くと、音程を自動で判定します。iPhoneではSafari、AndroidではChromeがおすすめです。</p>
+        </div>
+        <div class="faq-item">
+          <h3>対応しているチューニングを教えてください</h3>
+          <p>スタンダード（E A D G B E）、ドロップD、半音下げ、オープンGの4種類に対応しています。画面の「チューニング」から切り替えられます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>マイクが音を拾わない・針が動きません</h3>
+          <p>ブラウザのマイク許可を確認し、端末の消音モードをオフにしてください。音が小さいときはスマホをギターのサウンドホール近くに置き、「マイク感度」スライダーを上げると判定しやすくなります。ほかの弦をミュートして1本ずつ弾くのも有効です。</p>
+        </div>
+        <div class="faq-item">
+          <h3>基準音だけを聞いて耳で合わせることもできますか？</h3>
+          <p>できます。弦を選んで「基準音を鳴らす」を押すと、その弦の正しい音がスピーカーから再生されます。マイクが使えない環境でも耳でチューニングできます。</p>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        無料オンラインギターチューナー — マイク判定と基準音再生で、どこでもすぐにチューニングできます。
+      </footer>
+
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+
+        var TUNINGS = {
+          standard: [
+            { num: 6, note: "E2", freq: 82.41 },
+            { num: 5, note: "A2", freq: 110.00 },
+            { num: 4, note: "D3", freq: 146.83 },
+            { num: 3, note: "G3", freq: 196.00 },
+            { num: 2, note: "B3", freq: 246.94 },
+            { num: 1, note: "E4", freq: 329.63 }
+          ],
+          dropd: [
+            { num: 6, note: "D2", freq: 73.42 },
+            { num: 5, note: "A2", freq: 110.00 },
+            { num: 4, note: "D3", freq: 146.83 },
+            { num: 3, note: "G3", freq: 196.00 },
+            { num: 2, note: "B3", freq: 246.94 },
+            { num: 1, note: "E4", freq: 329.63 }
+          ],
+          halfdown: [
+            { num: 6, note: "E♭2", freq: 77.78 },
+            { num: 5, note: "A♭2", freq: 103.83 },
+            { num: 4, note: "D♭3", freq: 138.59 },
+            { num: 3, note: "G♭3", freq: 185.00 },
+            { num: 2, note: "B♭3", freq: 233.08 },
+            { num: 1, note: "E♭4", freq: 311.13 }
+          ],
+          openg: [
+            { num: 6, note: "D2", freq: 73.42 },
+            { num: 5, note: "G2", freq: 98.00 },
+            { num: 4, note: "D3", freq: 146.83 },
+            { num: 3, note: "G3", freq: 196.00 },
+            { num: 2, note: "B3", freq: 246.94 },
+            { num: 1, note: "D4", freq: 293.66 }
+          ]
+        };
+
+        var strings = TUNINGS.standard;
+        var selectedIdx = 0;          // index into strings[]
+        var autoMode = true;
+        var detectedIdx = -1;         // string nearest to current pitch (auto)
+
+        // ----- DOM -----
+        var needleEl = document.getElementById("needle");
+        var needleLineEl = document.getElementById("needleLine");
+        var sensRangeEl = document.getElementById("sensRange");
+        var sensValEl = document.getElementById("sensVal");
+        var noteNameEl = document.getElementById("noteName");
+        var freqLineEl = document.getElementById("freqLine");
+        var centsValEl = document.getElementById("centsVal");
+        var statusEl = document.getElementById("statusText");
+        var meterFillEl = document.getElementById("meterFill");
+        var targetInfoEl = document.getElementById("targetInfo");
+        var micBtn = document.getElementById("micBtn");
+        var micBtnLabel = document.getElementById("micBtnLabel");
+        var playBtn = document.getElementById("playBtn");
+        var playBtnLabel = document.getElementById("playBtnLabel");
+        var errorBox = document.getElementById("errorBox");
+        var stringsEl = document.getElementById("strings");
+        var modeAutoBtn = document.getElementById("modeAuto");
+        var modeManualBtn = document.getElementById("modeManual");
+        var tuningSelect = document.getElementById("tuningSelect");
+
+        // ----- String buttons -----
+        var stringBtns = [];
+        function buildStrings() {
+          stringsEl.innerHTML = "";
+          stringBtns = [];
+          strings.forEach(function (s, i) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "string-btn";
+            b.setAttribute("aria-label", s.num + "弦 " + s.note);
+            b.innerHTML =
+              '<span class="s-num">' + s.num + '弦</span>' +
+              '<span class="s-note">' + s.note.replace(/[0-9]/g, "") + '</span>' +
+              '<span class="s-hz">' + s.freq.toFixed(1) + ' Hz</span>';
+            b.addEventListener("click", function () {
+              selectString(i, true);
+              playReference(true);
+            });
+            stringsEl.appendChild(b);
+            stringBtns.push(b);
+          });
+          refreshStringStates();
+          updateTargetInfo();
+        }
+
+        function targetIdx() {
+          if (!autoMode) return selectedIdx;
+          return detectedIdx >= 0 ? detectedIdx : selectedIdx;
+        }
+
+        function updateTargetInfo() {
+          var s = strings[targetIdx()];
+          targetInfoEl.innerHTML = s.num + "弦 " + s.note.replace(/([0-9])$/, "") +
+            ' <span class="hz">' + s.freq.toFixed(1) + " Hz</span>";
+        }
+
+        function refreshStringStates() {
+          stringBtns.forEach(function (b, i) {
+            b.classList.toggle("selected", i === selectedIdx && !autoMode);
+            b.classList.toggle("detected", autoMode && i === detectedIdx);
+          });
+        }
+
+        function selectString(i, manual) {
+          selectedIdx = i;
+          if (manual) setMode(false);
+          refreshStringStates();
+          updateTargetInfo();
+        }
+
+        function setMode(auto) {
+          autoMode = auto;
+          modeAutoBtn.classList.toggle("on", auto);
+          modeManualBtn.classList.toggle("on", !auto);
+          refreshStringStates();
+          updateTargetInfo();
+        }
+        modeAutoBtn.addEventListener("click", function () { setMode(true); });
+        modeManualBtn.addEventListener("click", function () { setMode(false); });
+
+        tuningSelect.addEventListener("change", function () {
+          strings = TUNINGS[tuningSelect.value];
+          detectedIdx = -1;
+          buildStrings();
+          resetDisplay("チューニングを変更しました");
+        });
+
+        // ----- Mic sensitivity (input gain) -----
+        var micGain = 3;
+        sensRangeEl.addEventListener("input", function () {
+          micGain = parseFloat(sensRangeEl.value);
+          sensValEl.textContent = "×" + micGain.toFixed(1);
+          if (gainNode) gainNode.gain.value = micGain;
+        });
+
+        // ----- Pitch helpers -----
+        function freqToNote(freq) {
+          var midi = Math.round(69 + 12 * Math.log2(freq / 440));
+          var name = NOTE_NAMES[((midi % 12) + 12) % 12];
+          var octave = Math.floor(midi / 12) - 1;
+          var exact = 440 * Math.pow(2, (midi - 69) / 12);
+          return { name: name, octave: octave, midi: midi, exact: exact };
+        }
+        function centsBetween(freq, target) {
+          return 1200 * Math.log2(freq / target);
+        }
+
+        // Normalized autocorrelation pitch detection. Normalizing each lag
+        // by the energy of the two windows keeps quiet notes detectable
+        // (the old version compared raw correlation against fixed levels,
+        // so only loud plucks passed). The lag range is limited to guitar
+        // frequencies (55-500 Hz), which also makes each pass much cheaper.
+        // Two octave-correction passes follow the peak pick: the plain
+        // 1st/2nd strings have a weak, fast-fading fundamental, so the raw
+        // correlation tends to read them one octave high (a full +1200
+        // cents off) once the note settles.
+        function autoCorrelate(buf, sampleRate) {
+          var SIZE = buf.length;
+          var rms = 0, peak = 0;
+          for (var i = 0; i < SIZE; i++) {
+            var v = buf[i];
+            rms += v * v;
+            var a = v < 0 ? -v : v;
+            if (a > peak) peak = a;
+          }
+          rms = Math.sqrt(rms / SIZE);
+          if (rms < 0.004 || peak < 0.015) return { freq: -1, rms: rms };
+
+          var minLag = Math.max(2, Math.floor(sampleRate / 500));
+          var maxLag = Math.min(SIZE - 2, Math.floor(sampleRate / 55));
+          var corr = new Float32Array(maxLag + 2);
+          for (var lag = minLag; lag <= maxLag; lag++) {
+            var sum = 0, e0 = 0, e1 = 0, n = SIZE - lag;
+            for (var m = 0; m < n; m++) {
+              var x = buf[m], y = buf[m + lag];
+              sum += x * y;
+              e0 += x * x;
+              e1 += y * y;
+            }
+            corr[lag] = (e0 > 0 && e1 > 0) ? sum / Math.sqrt(e0 * e1) : 0;
+          }
+
+          // strongest correlation value in range
+          var bestVal = 0;
+          for (var p = minLag; p <= maxLag; p++) {
+            if (corr[p] > bestVal) bestVal = corr[p];
+          }
+          if (bestVal < 0.4) return { freq: -1, rms: rms };
+
+          // Correlation also peaks at whole multiples of the true period,
+          // so take the FIRST local peak that nearly matches the strongest
+          // value — picking the largest lag among near-equals reads the
+          // pitch an octave (or more) too low.
+          var thresh = bestVal * 0.93;
+          var bestLag = -1;
+          for (var q = minLag + 1; q < maxLag; q++) {
+            if (corr[q] >= thresh && corr[q] >= corr[q - 1] && corr[q] >= corr[q + 1]) { bestLag = q; break; }
+          }
+          if (bestLag < 0) {
+            // peak sits at a range edge; fall back to the global maximum
+            bestLag = minLag;
+            for (var r = minLag + 1; r <= maxLag; r++) {
+              if (corr[r] > corr[bestLag]) bestLag = r;
+            }
+          }
+
+          // Octave correction, lag domain. The plain (unwound) 1st/2nd
+          // strings lose their fundamental quickly, so the correlation can
+          // lock onto the 2nd harmonic: half the true period. At that short
+          // lag the odd harmonics (fundamental included) are anti-phase,
+          // so the correlation at DOUBLE the lag is clearly stronger. For
+          // a correctly picked period the double-lag correlation is never
+          // clearly stronger — decay and inharmonicity only weaken it.
+          var guard = 0;
+          while (bestLag * 2 <= maxLag && guard++ < 2) {
+            if (corr[bestLag * 2] > corr[bestLag] + 0.03) bestLag = bestLag * 2;
+            else break;
+          }
+          // Mirror case: a near-equal peak at half the lag means the pick
+          // was a double period. Kept very strict (0.95) so it cannot pull
+          // a correct reading down an octave.
+          guard = 0;
+          while (Math.round(bestLag / 2) > minLag && guard++ < 2) {
+            var halfLag = Math.round(bestLag / 2);
+            if (corr[halfLag] >= corr[bestLag] * 0.95) bestLag = halfLag;
+            else break;
+          }
+
+          // parabolic interpolation for sub-sample accuracy
+          var T0 = bestLag;
+          if (bestLag > minLag && bestLag < maxLag) {
+            var x1 = corr[bestLag - 1], x2 = corr[bestLag], x3 = corr[bestLag + 1];
+            var denom = x1 - 2 * x2 + x3;
+            if (denom !== 0) T0 = bestLag + 0.5 * (x1 - x3) / denom;
+          }
+          var freq = sampleRate / T0;
+
+          // Octave verification, spectral. A true fundamental one octave
+          // below the detected pitch leaves energy at its odd partials
+          // (freq/2, 1.5*freq, 2.5*freq), which a genuine tone at freq
+          // cannot have — its partials sit at whole multiples of freq.
+          // Compare against the strongest partial near the detected pitch,
+          // not against freq itself: when the pick was already correct but
+          // the fundamental is weak, freq's own magnitude is tiny and any
+          // leakage would look large next to it.
+          function magAt(f) {
+            var w = 2 * Math.PI * f / sampleRate, re = 0, im = 0;
+            for (var i2 = 0; i2 < SIZE; i2++) {
+              var win = 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / (SIZE - 1));
+              var ph = w * i2;
+              re += buf[i2] * win * Math.cos(ph);
+              im -= buf[i2] * win * Math.sin(ph);
+            }
+            return Math.sqrt(re * re + im * im);
+          }
+          var mDom = Math.max(magAt(freq), magAt(freq * 2));
+          if (mDom > 0) {
+            for (var k = 0; k < 2; k++) {
+              var cand = freq / 2;
+              if (cand < 60) break;
+              var ev = magAt(cand) + magAt(cand * 3) + magAt(cand * 5);
+              if (ev > 0.14 * mDom) freq = cand;
+              else break;
+            }
+          }
+
+          if (freq < 55 || freq > 500) return { freq: -1, rms: rms };
+          return { freq: freq, rms: rms };
+        }
+
+        // ----- Audio: microphone -----
+        var audioCtx = null;
+        var analyser = null;
+        var gainNode = null;
+        var micStream = null;
+        var buf = null;
+        var byteBuf = null;
+        var useFloat = true;
+        var tickErrorShown = false;
+        var rafId = null;
+        var listening = false;
+
+        var needleAngle = 0;      // displayed angle (deg)
+        var needleTarget = 0;
+        var freqHistory = [];
+        var lastSignalAt = 0;
+        var heardSound = false;
+        var currentCents = null;
+        var dispLevel = 0;        // displayed input level (smoothed)
+
+        function ensureCtx() {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            try { audioCtx = new AC(); } catch (e) { return null; }
+          }
+          if (audioCtx.state === "suspended" && audioCtx.resume) {
+            var p = audioCtx.resume();
+            if (p && p.catch) p.catch(function () {});
+          }
+          return audioCtx;
+        }
+
+        function renderNeedle() {
+          needleEl.setAttribute("transform", "rotate(" + needleAngle.toFixed(2) + " 160 150)");
+        }
+
+        // Fill buf (Float32Array) from the analyser. Some browsers/WebViews
+        // lack getFloatTimeDomainData, so fall back to the byte API.
+        function readTimeDomain() {
+          if (useFloat && analyser.getFloatTimeDomainData) {
+            analyser.getFloatTimeDomainData(buf);
+          } else {
+            if (!byteBuf) byteBuf = new Uint8Array(buf.length);
+            analyser.getByteTimeDomainData(byteBuf);
+            for (var i = 0; i < buf.length; i++) buf[i] = (byteBuf[i] - 128) / 128;
+          }
+        }
+
+        function startMic(isResume) {
+          resumeMicAfterRef = false;
+          errorBox.classList.remove("show");
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showError("このブラウザはマイク入力に対応していません。基準音で耳で合わせるか、対応ブラウザ（Safari / Chrome）で開いてください。");
+            return;
+          }
+          if (!ensureCtx()) {
+            showError("このブラウザでは音声機能に対応していません。対応ブラウザ（Safari / Chrome）で開いてください。");
+            return;
+          }
+          navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          }).then(function (stream) {
+            micStream = stream;
+            var src = audioCtx.createMediaStreamSource(stream);
+            // Phone mics hand Web Audio a very quiet raw signal, so boost
+            // it before analysis; the 感度 slider drives this gain live.
+            gainNode = audioCtx.createGain();
+            gainNode.gain.value = micGain;
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 2048;
+            buf = new Float32Array(analyser.fftSize);
+            byteBuf = new Uint8Array(analyser.fftSize);
+            useFloat = typeof analyser.getFloatTimeDomainData === "function";
+            src.connect(gainNode);
+            gainNode.connect(analyser);
+            listening = true;
+            micBtn.classList.add("listening");
+            micBtnLabel.textContent = "マイクを停止";
+            if (isResume) {
+              resetDisplay("測定を再開しました — 弦を弾いてください");
+            } else {
+              statusEl.textContent = "弦を弾いてください";
+              statusEl.className = "status";
+              freqLineEl.textContent = "聞き取り中…";
+            }
+            tick();
+          }).catch(function (err) {
+            if (isResume) {
+              statusEl.textContent = "マイクを自動で再開できませんでした。「マイクを開始」を押してください";
+              statusEl.className = "status";
+              freqLineEl.textContent = "マイクは停止中です";
+              return;
+            }
+            if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+              showError("マイクの使用が許可されませんでした。ブラウザの設定でマイクを許可してから、もう一度「マイクを開始」を押してください。基準音だけでもチューニングできます。");
+            } else if (err && err.name === "NotFoundError") {
+              showError("マイクが見つかりませんでした。マイクが接続されているか確認してください。");
+            } else {
+              showError("マイクを開始できませんでした（" + (err && err.name ? err.name : "不明なエラー") + "）。時間をおいてもう一度お試しください。");
+            }
+          });
+        }
+
+        function stopMic() {
+          listening = false;
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          if (micStream) {
+            micStream.getTracks().forEach(function (t) { t.stop(); });
+            micStream = null;
+          }
+          analyser = null;
+          micBtn.classList.remove("listening");
+          micBtnLabel.textContent = "マイクを開始";
+          dispLevel = 0;
+          meterFillEl.style.width = "0%";
+          resetDisplay("マイクを停止しました");
+        }
+
+        micBtn.addEventListener("click", function () {
+          if (listening) stopMic(); else startMic();
+        });
+
+        function showError(msg) {
+          errorBox.textContent = msg;
+          errorBox.classList.add("show");
+        }
+
+        function resetDisplay(statusMsg) {
+          needleTarget = 0;
+          currentCents = null;
+          heardSound = false;
+          freqHistory = [];
+          noteNameEl.textContent = "–";
+          noteNameEl.classList.add("dim");
+          needleLineEl.setAttribute("stroke", "#f5f1e8");
+          freqLineEl.textContent = listening ? "弦を弾いてください" : "マイクを開始して弦を弾いてください";
+          centsValEl.textContent = "— cents";
+          centsValEl.className = "cents-val";
+          statusEl.textContent = statusMsg || "待機中";
+          statusEl.className = "status";
+          stringBtns.forEach(function (b) { b.classList.remove("in-tune"); });
+        }
+
+        function tick() {
+          if (!listening || !analyser) return;
+          rafId = requestAnimationFrame(tick);
+          try {
+            readTimeDomain();
+          } catch (e) {
+            if (useFloat) { useFloat = false; return; }
+            if (!tickErrorShown) {
+              tickErrorShown = true;
+              showError("マイクの音声を読み取れませんでした。ページを開き直して、もう一度お試しください。");
+            }
+            return;
+          }
+          var res = autoCorrelate(buf, audioCtx.sampleRate);
+          // Input-level meter ("マイク音量"): sqrt scale so a normal pluck
+          // visibly fills the bar, fast attack / slow release so the
+          // movement is easy to follow.
+          var lvl = Math.min(1, Math.sqrt(Math.max(0, res.rms)) * 1.7);
+          dispLevel = lvl > dispLevel ? lvl : dispLevel * 0.92;
+          meterFillEl.style.width = Math.round(dispLevel * 100) + "%";
+
+          if (res.freq > 0) {
+            lastSignalAt = performance.now();
+            heardSound = true;
+            freqHistory.push(res.freq);
+            if (freqHistory.length > 5) freqHistory.shift();
+            var sorted = freqHistory.slice().sort(function (a, b) { return a - b; });
+            var freq = sorted[Math.floor(sorted.length / 2)];
+            updateDisplay(freq);
+          } else if (res.rms > 0.04) {
+            // Sound is arriving but no pitch has locked yet: tell the user
+            // the mic is hearing something instead of looking dead.
+            if (!heardSound) {
+              heardSound = true;
+              statusEl.textContent = "音を受け取っています — 弦を1本だけ、はっきり弾いてください";
+              statusEl.className = "status";
+              freqLineEl.textContent = "聞き取り中…";
+            }
+          } else if (res.rms > 0.015) {
+            // Sound is arriving but very quiet (the level bar barely moves):
+            // say so, and how to fix it, instead of looking unresponsive.
+            if (!heardSound) {
+              heardSound = true;
+              statusEl.textContent = "音は届いていますが小さめです — スマホをギターの近くに置くと測りやすくなります";
+              statusEl.className = "status";
+              freqLineEl.textContent = "聞き取り中…";
+            }
+          } else if (performance.now() - lastSignalAt > 1200 && currentCents !== null) {
+            resetDisplay("弦を弾いてください");
+          }
+        }
+
+        function updateDisplay(freq) {
+          var note = freqToNote(freq);
+          // note name with accidental styling
+          var displayName = note.name.replace("#", '<span class="acc">♯</span>');
+          noteNameEl.innerHTML = displayName + "<sub>" + note.octave + "</sub>";
+          noteNameEl.classList.remove("dim");
+          freqLineEl.innerHTML = "検出中 <b>" + freq.toFixed(1) + " Hz</b>";
+
+          // nearest string (auto target)
+          var best = 0, bestAbs = Infinity;
+          strings.forEach(function (s, i) {
+            var c = Math.abs(centsBetween(freq, s.freq));
+            if (c < bestAbs) { bestAbs = c; best = i; }
+          });
+          if (autoMode && best !== detectedIdx) {
+            detectedIdx = best;
+            refreshStringStates();
+            updateTargetInfo();
+          }
+
+          var t = strings[targetIdx()];
+          var cents = centsBetween(freq, t.freq);
+          currentCents = cents;
+          var clamped = Math.max(-50, Math.min(50, cents));
+          needleTarget = clamped * 1.2; // 50 cents -> 60 deg
+
+          var abs = Math.abs(cents);
+          var rounded = Math.round(cents);
+          centsValEl.textContent = (rounded > 0 ? "+" : "") + rounded + " cents";
+          centsValEl.className = "cents-val " + (abs <= 5 ? "good" : abs <= 15 ? "close" : "far");
+          needleLineEl.setAttribute("stroke", abs <= 5 ? "#35b558" : abs <= 15 ? "#e3a008" : "#d64541");
+
+          stringBtns.forEach(function (b, i) {
+            b.classList.toggle("in-tune", i === targetIdx() && abs <= 5);
+          });
+
+          if (abs <= 5) {
+            statusEl.textContent = "合いました！ " + t.num + "弦 " + t.note + " ぴったりです";
+            statusEl.className = "status good";
+          } else if (cents < 0) {
+            statusEl.textContent = "低いです — ペグを締めて音を上げてください";
+            statusEl.className = "status";
+          } else {
+            statusEl.textContent = "高いです — ペグを緩めて音を下げてください";
+            statusEl.className = "status";
+          }
+        }
+
+        // The needle runs on its own animation loop so it always sweeps
+        // smoothly toward the measured value, independent of how long a
+        // pitch-detection pass takes or whether the mic is running.
+        (function animateNeedle() {
+          needleAngle += (needleTarget - needleAngle) * 0.25;
+          if (Math.abs(needleTarget - needleAngle) < 0.02) needleAngle = needleTarget;
+          renderNeedle();
+          requestAnimationFrame(animateNeedle);
+        })();
+
+        // ----- Reference tone -----
+        var refNodes = null;
+        var resumeMicAfterRef = false;
+
+        // While the mic is capturing, phones route Web Audio output to the
+        // earpiece (the call speaker), which makes the tone very quiet.
+        // Pause capture during playback so the tone comes out of the main
+        // speaker, then resume measuring when the tone ends.
+        function pauseMicForRef() {
+          listening = false;
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+          if (micStream) {
+            micStream.getTracks().forEach(function (t) { t.stop(); });
+            micStream = null;
+          }
+          analyser = null;
+          needleTarget = 0;
+          dispLevel = 0;
+          meterFillEl.style.width = "0%";
+          micBtn.classList.remove("listening");
+          micBtnLabel.textContent = "マイクを開始";
+        }
+
+        function maybeResumeMic() {
+          if (!resumeMicAfterRef) return;
+          resumeMicAfterRef = false;
+          startMic(true);
+        }
+
+        function stopReference() {
+          if (refNodes) {
+            try {
+              var t = audioCtx.currentTime;
+              refNodes.gain.gain.cancelScheduledValues(t);
+              refNodes.gain.gain.setTargetAtTime(0, t, 0.05);
+              refNodes.oscs.forEach(function (o) { o.stop(t + 0.3); });
+            } catch (e) {}
+            refNodes = null;
+          }
+          playBtnLabel.textContent = "基準音を鳴らす";
+        }
+
+        function playReference(fromString) {
+          if (!ensureCtx()) {
+            showError("このブラウザでは音声を再生できませんでした。対応ブラウザ（Safari / Chrome）で開いてください。");
+            return;
+          }
+          errorBox.classList.remove("show");
+          if (refNodes) {
+            stopReference();
+            if (!fromString) { maybeResumeMic(); return; } // play button toggles off
+          }
+          if (listening) {
+            pauseMicForRef();
+            resumeMicAfterRef = true;
+          }
+          var s = strings[selectedIdx];
+          var t = audioCtx.currentTime;
+
+          // Louder, fuller tone: strong upper harmonics so even the low
+          // strings read clearly on a small phone speaker, run through a
+          // compressor so the higher level does not clip.
+          var comp = audioCtx.createDynamicsCompressor();
+          comp.threshold.value = -16;
+          comp.knee.value = 18;
+          comp.ratio.value = 8;
+          comp.attack.value = 0.003;
+          comp.release.value = 0.24;
+          comp.connect(audioCtx.destination);
+
+          var gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0, t);
+          gain.gain.linearRampToValueAtTime(0.9, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.38, t + 1.2);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 4.0);
+          gain.connect(comp);
+
+          var filter = audioCtx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 3200;
+          filter.connect(gain);
+
+          function addOsc(type, mult, level) {
+            var o = audioCtx.createOscillator();
+            o.type = type;
+            o.frequency.value = s.freq * mult;
+            var g = audioCtx.createGain();
+            g.gain.value = level;
+            o.connect(g);
+            g.connect(filter);
+            o.start(t);
+            o.stop(t + 4.05);
+            return o;
+          }
+          var oscs = [
+            addOsc("sawtooth", 1, 0.55),
+            addOsc("sine", 1, 0.6),
+            addOsc("sine", 2, 0.5),
+            addOsc("sine", 3, 0.22)
+          ];
+          refNodes = { oscs: oscs, gain: gain };
+          playBtnLabel.textContent = "基準音を止める（" + s.num + "弦 " + s.note + "）";
+          statusEl.textContent = resumeMicAfterRef ? "基準音を再生中…（マイクは一時停止中）" : "基準音を再生中…";
+          statusEl.className = "status";
+          freqLineEl.innerHTML = "基準音 <b>" + s.freq.toFixed(1) + " Hz</b> を再生中";
+          oscs[0].onended = function () {
+            if (refNodes && refNodes.oscs[0] === oscs[0]) {
+              refNodes = null;
+              playBtnLabel.textContent = "基準音を鳴らす";
+              if (!listening && !resumeMicAfterRef) resetDisplay("待機中");
+              maybeResumeMic();
+            }
+          };
+        }
+        playBtn.addEventListener("click", function () { playReference(false); });
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden && listening) stopMic();
+        });
+
+        buildStrings();
+      })();
+    </script>
+  </body>
+</html>
